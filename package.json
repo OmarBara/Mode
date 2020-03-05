@@ -6,11 +6,11 @@
   "scripts": {
     "client-install": "cd client && npm install",
     "customerClient-install": "cd customerClient && npm install",
-    "start": "node server.js",
+    "start": "node init && node server.js",
     "server": "env-cmd -f ./.env nodemon server.js",
     "client": "npm start --prefix client",
     "customerClient": "npm start --prefix customerClient",
-    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "dev": "node init && concurrently \"npm run server\" \"npm run client\"",
     "customer-dev": "concurrently \"npm run server\" \"npm run customerClient\""
   },
   "author": "",
